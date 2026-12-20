@@ -1,0 +1,9 @@
+{
+  "id": "friday-audit",
+  "name": "Пятничный аудит",
+  "description": "Еженедельный аудит сервера на DeepSeek V4.1 Flash (max): выбор улучшений в корзину и установка через Hermes одной кнопкой прямо в Paseo.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.17.6"
+  }
+}

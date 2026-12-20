@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodic auto-unload of idle Paseo agents (>48h)
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=6h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

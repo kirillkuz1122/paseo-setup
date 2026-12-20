@@ -1,0 +1,9 @@
+{
+  "id": "ds-free-tools",
+  "name": "ds-free Tools (Exa & Image Gen)",
+  "description": "Exa web search, GigaChat image generation, and audio transcription via local ds-free for all Paseo agents.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.17.6"
+  }
+}

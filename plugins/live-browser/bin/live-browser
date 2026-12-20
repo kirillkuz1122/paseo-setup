@@ -1,0 +1,125 @@
+#!/usr/bin/env node
+import { readFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+function loadRuntime() {
+  const runtimePath = path.join(os.homedir(), ".paseo", "live-browser-runtime.json");
+  try {
+    const parsed = JSON.parse(readFileSync(runtimePath, "utf8"));
+    if (parsed?.url && parsed?.token) {
+      return { url: parsed.url, token: parsed.token };
+    }
+  } catch {
+    // Fall back to environment variables if runtime file is absent.
+  }
+  const url = process.env.PASEO_LIVE_BROWSER_URL;
+  const token = process.env.PASEO_LIVE_BROWSER_TOKEN;
+  if (!url || !token) {
+    throw new Error("Live Browser runtime is unavailable");
+  }
+  return { url, token };
+}
+
+function parseFlags(args) {
+  const positionals = [];
+  const flags = {};
+  for (let i = 0; i < args.length; i++) {
+    const token = args[i];
+    if (token.startsWith("--")) {
+      const key = token.slice(2);
+      const next = args[i + 1];
+      if (next === undefined || next.startsWith("--")) {
+        flags[key] = true;
+      } else {
+        flags[key] = next;
+        i++;
+      }
+    } else {
+      positionals.push(token);
+    }
+  }
+  return { positionals, flags };
+}
+
+async function main() {
+  const [action, ...rest] = process.argv.slice(2);
+  if (!action) {
+    console.error("Usage: live-browser <open|snapshot|click|type|press|scroll|takeover|close> [args]");
+    process.exit(1);
+  }
+
+  const { positionals, flags } = parseFlags(rest);
+  const input = {};
+
+  switch (action) {
+    case "open":
+      input.url = flags.url ?? positionals[0] ?? "about:blank";
+      break;
+    case "snapshot":
+      break;
+    case "click":
+      if (flags.ref !== undefined) input.ref = Number(flags.ref);
+      if (flags.selector !== undefined) input.selector = String(flags.selector);
+      if (flags.x !== undefined) input.x = Number(flags.x);
+      if (flags.y !== undefined) input.y = Number(flags.y);
+      if (positionals.length === 1 && input.ref === undefined && input.selector === undefined) {
+        const asNum = Number(positionals[0]);
+        if (Number.isFinite(asNum)) input.ref = asNum;
+        else input.selector = positionals[0];
+      }
+      break;
+    case "type":
+      input.text = flags.text !== undefined ? String(flags.text) : positionals.join(" ");
+      if (flags.ref !== undefined) input.ref = Number(flags.ref);
+      if (flags.selector !== undefined) input.selector = String(flags.selector);
+      if (flags.clear) input.clear = true;
+      if (flags.submit) input.submit = true;
+      break;
+    case "press":
+      input.key = flags.key !== undefined ? String(flags.key) : positionals[0] ?? "Enter";
+      break;
+    case "scroll":
+      input.deltaY = Number(flags.y ?? flags.deltaY ?? positionals[0] ?? 500);
+      input.deltaX = Number(flags.x ?? flags.deltaX ?? 0);
+      break;
+    case "takeover":
+      input.reason = flags.reason !== undefined ? String(flags.reason) : positionals.join(" ");
+      break;
+    case "close":
+      break;
+    default:
+      console.error(`Unknown action: ${action}`);
+      process.exit(1);
+  }
+
+  const { url, token } = loadRuntime();
+  const res = await fetch(`${url}/action`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      action,
+      input,
+      agentId: process.env.PASEO_AGENT_ID ?? null,
+      workspaceId: process.env.PASEO_WORKSPACE_ID ?? null,
+    }),
+  });
+
+  const data = await res.json();
+  if (data.text) {
+    console.log(data.text);
+  } else {
+    console.log(JSON.stringify(data, null, 2));
+  }
+  if (!res.ok || data.isError) {
+    process.exit(1);
+  }
+}
+
+main().catch((err) => {
+  console.error(err instanceof Error ? err.message : String(err));
+  process.exit(1);
+});

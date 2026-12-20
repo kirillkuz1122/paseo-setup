@@ -1,0 +1,9 @@
+{
+  "id": "auto-continue",
+  "name": "Auto-Continue on Limit",
+  "description": "Adds a chat button when an agent hits a rate or usage limit to automatically resume after reset until the task finishes.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.17.6"
+  }
+}

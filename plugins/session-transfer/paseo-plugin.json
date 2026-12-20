@@ -1,0 +1,9 @@
+{
+  "id": "session-transfer",
+  "name": "Перенос сессии",
+  "description": "Переносит текущий чат из Antigravity, Codex, Claude или DeepSeek в любой другой агент/модель в один клик с умным сжатием контекста через DeepSeek V4.1 Flash (max).",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.17.6"
+  }
+}

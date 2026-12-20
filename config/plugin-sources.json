@@ -1,0 +1,114 @@
+{
+  "paseoVersion": "0.20.3",
+  "nodeVersion": "v22.24.0",
+  "thirdPartyPlugins": [
+    {
+      "id": "genui",
+      "enabled": true,
+      "kind": "registry",
+      "source": "anh-chu/genui",
+      "npmPackage": "paseo-plugin-genui",
+      "version": "0.3.3",
+      "note": "Интерактивные карточки, графики, диаграммы и формы прямо в ответах агентов"
+    },
+    {
+      "id": "progress",
+      "enabled": true,
+      "kind": "registry",
+      "source": "stevecastaneda/progress",
+      "npmPackage": "@stevecastaneda/paseo-progress",
+      "version": "1.22.3",
+      "note": "Живая панель прогресса по тикетам (CLI paseo-progress + MCP progress_*)"
+    },
+    {
+      "id": "paseo-sidechat",
+      "enabled": true,
+      "kind": "git",
+      "source": "https://github.com/Moyf/paseo-sidechat.git",
+      "registryId": "moyf/sidechat",
+      "note": "Боковые быстрые вопросы [btw] без засорения основного контекста"
+    },
+    {
+      "id": "annotations",
+      "enabled": true,
+      "kind": "git",
+      "source": "https://github.com/neunzig-zehn/paseo-annotations.git",
+      "registryId": "neunzig-zehn/annotations",
+      "note": "Аннотации и заметки прямо в интерфейсе Paseo"
+    },
+    {
+      "id": "zerosub",
+      "enabled": true,
+      "kind": "registry",
+      "source": "kapybara-org/zerosub",
+      "npmPackage": "@kapybara/zerosub",
+      "version": "1.35.0",
+      "note": "Несколько подписок Claude и ChatGPT (Codex) рядом"
+    },
+    {
+      "id": "paseo-dsh-direct",
+      "enabled": true,
+      "kind": "npm",
+      "source": "paseo-dsh-direct",
+      "version": "0.3.0",
+      "note": "Прямой stdio-мост к локальному DeepSeek Harness (dsh). После установки применить scripts/patch-paseo-dsh-direct.py!"
+    },
+    {
+      "id": "paseo-doc-viewer",
+      "enabled": true,
+      "kind": "git",
+      "source": "https://github.com/nkwib/paseo-doc-viewer.git",
+      "tag": "v0.7.0",
+      "installPath": "~/plugins/paseo-doc-viewer",
+      "note": "Просмотр PDF, Office-документов и таблиц прямо в Paseo"
+    },
+    {
+      "id": "better-paseo",
+      "enabled": false,
+      "kind": "git",
+      "source": "https://github.com/RoundRedDot/better-paseo.git",
+      "registryId": "roundreddot/better-paseo",
+      "version": "1.8.3",
+      "note": "Опциональный (отключён по умолчанию для экономии памяти)"
+    },
+    {
+      "id": "skills",
+      "enabled": false,
+      "kind": "registry",
+      "source": "gpambrozio/skills",
+      "npmPackage": "@gpambrozio/paseo-skills",
+      "version": "0.4.0",
+      "note": "Опциональный (отключён)"
+    },
+    {
+      "id": "switch-provider",
+      "enabled": false,
+      "kind": "registry",
+      "source": "anh-chu/switch-provider",
+      "npmPackage": "paseo-plugin-switch-provider",
+      "version": "0.2.1",
+      "note": "Опциональный (отключён; заменён собственным session-transfer)"
+    },
+    {
+      "id": "git-tree",
+      "enabled": false,
+      "kind": "git",
+      "source": "https://github.com/ZFhuang/paseo-git-tree.git",
+      "registryId": "zfhuang/git-tree",
+      "version": "0.1.0",
+      "note": "Опциональный (отключён)"
+    }
+  ],
+  "relatedLocalRepos": [
+    {
+      "id": "ds-free",
+      "requiredBy": ["ds-free-tools", "ds-free-context", "smart-dictation", "session-transfer", "friday-audit", "dictation STT"],
+      "note": "Локальный шлюз DeepSeek/GigaChat на 127.0.0.1:4000 и sidecar на 127.0.0.1:4011"
+    },
+    {
+      "id": "artel",
+      "requiredBy": ["artel panel plugin"],
+      "note": "Панель Артели находится в ~/projects/artel/panel (подключается как directory plugin)"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "paseo-files",
+  "name": "Files: download, upload, edit",
+  "description": "A file manager for your workspaces: download, upload, edit and delete files from a phone or a computer.",
+  "media": [],
+  "requirements": { "paseo": ">=0.17.6" }
+}

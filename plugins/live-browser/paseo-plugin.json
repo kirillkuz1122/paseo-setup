@@ -1,0 +1,9 @@
+{
+  "id": "live-browser",
+  "name": "Live Browser",
+  "description": "Interactive server browser that appears in Paseo when an agent uses it, with live click/type takeover for logins.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.17.6"
+  }
+}

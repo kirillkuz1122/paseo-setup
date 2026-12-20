@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+export PATH="$HOME/.local/opt/node-v24/bin:$PATH"
+DSH="$HOME/.local/opt/node-v24/bin/dsh"
+# Чаты и Артель запускаем в группе agents.slice с общим потолком памяти. Нет systemd — запускаем как раньше.
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+case " $* " in
+  *" --dump-config "*) ;;
+  *" --profile "*) [ -S "$XDG_RUNTIME_DIR/bus" ] && systemctl --user cat agents.slice >/dev/null 2>&1 &&
+    exec systemd-run --user --scope --quiet --collect --slice=agents.slice -p OOMPolicy=continue -- "$DSH" "$@" ;;
+esac
+exec "$DSH" "$@"

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -euo pipefail
+exec "${DS_FREE_DIR:-$HOME/services/ds-free}/.venv/bin/python" "$HOME/plugins/ds-free-context/src/ds_media_mcp.py" "$@"

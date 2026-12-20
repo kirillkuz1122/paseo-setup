@@ -1,0 +1,21 @@
+/home/<USER>/.paseo/daemon.log {
+    daily
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    su <USER> <USER>
+}
+
+/home/<USER>/.gemini/antigravity-cli/log/*.log {
+    daily
+    rotate 5
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    su <USER> <USER>
+}

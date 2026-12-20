@@ -1,0 +1,8 @@
+{
+  "id": "server-monitor",
+  "name": "Server Monitor",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.17.6"
+  }
+}

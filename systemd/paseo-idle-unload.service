@@ -1,0 +1,7 @@
+[Unit]
+Description=Auto-unload and archive idle Paseo agents older than 48 hours
+After=paseo-daemon.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/bin/paseo-idle-unload.py --hours 48
